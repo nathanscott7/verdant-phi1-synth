@@ -1,0 +1,14 @@
+{
+  "name": "verdant-phi1-synth",
+  "version": "1.0.0",
+  "description": "VERDANT Phi-1: High-fidelity Solarpunk Hybrid Synthesizer combining Physical Modelling, Granular Synthesis, Analog Virtual-Circuit Modelling, and Chiptune Digital Circuit Emulation with Audio-Rate Crossover Coupling.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/dsp.test.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

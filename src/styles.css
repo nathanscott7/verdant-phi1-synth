@@ -1,0 +1,964 @@
+/* ==========================================================================
+   VERDANT Φ-1 — Solarpunk Botanical-Brass-Ceramic Synthesizer Stylesheet
+   Two curated themes: Sunlit Conservatory (default) & Greenhouse Dusk
+   Zero external CDN dependencies — handcrafted tactile hardware surfaces
+   ========================================================================== */
+
+:root {
+  /* Sunlit Conservatory (Warm Limestone Ceramic + Brushed Brass + Sage Leaf) */
+  --bg-chassis: #eee7d8;
+  --bg-chassis-grad: radial-gradient(ellipse at 18% 0%, #f8f3e8 0%, #ede4d2 55%, #e3d7c0 100%);
+  --bg-module: #faf6ed;
+  --bg-module-inset: #f1eadb;
+  --bg-glass: #0d221b;
+  --bg-glass-deep: #091813;
+  --border-etched: #d4c6ab;
+  --border-brass: #c49743;
+  --text-primary: #1f3329;
+  --text-secondary: #4e6457;
+  --text-muted: #76887c;
+  --text-on-glass: #e8f0e6;
+
+  /* Solarpunk Engine Accents */
+  --accent-gold: #c6912c;
+  --accent-gold-bright: #efb948;
+  --accent-emerald: #2b7a57;
+  --accent-emerald-bright: #4ee09b;
+  --accent-terracotta: #c85f3b;
+  --accent-teal: #2a6d71;
+  --accent-copper: #b26e3c;
+
+  /* Tactile Hardware Surfaces */
+  --knob-body-1: #fbf7ef;
+  --knob-body-2: #ded3be;
+  --knob-ring: #cbb99a;
+  --knob-track: #dfd5c1;
+  --key-white-1: #fdfaf3;
+  --key-white-2: #ede4d3;
+  --key-white-active: #f2cf7e;
+  --key-black-1: #24382f;
+  --key-black-2: #12201a;
+  --key-black-active: #c85f3b;
+  --shadow-module: 0 2px 10px rgba(34, 48, 38, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-knob: 0 3px 6px rgba(31, 51, 41, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  --shadow-glass: inset 0 2px 14px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="dusk"] {
+  /* Greenhouse Dusk (Bioluminescent Deep Cedar-Jade + Burnished Brass + Warm Amber) */
+  --bg-chassis: #111d18;
+  --bg-chassis-grad: radial-gradient(ellipse at 20% 0%, #1c3129 0%, #111e19 60%, #0b1411 100%);
+  --bg-module: #172721;
+  --bg-module-inset: #111f1a;
+  --bg-glass: #081510;
+  --bg-glass-deep: #050e0b;
+  --border-etched: #294338;
+  --border-brass: #b88b3b;
+  --text-primary: #e9e4d5;
+  --text-secondary: #a4baa9;
+  --text-muted: #6f8a7a;
+  --text-on-glass: #ecf3ea;
+
+  --accent-gold: #dfab42;
+  --accent-gold-bright: #f5ca63;
+  --accent-emerald: #44c489;
+  --accent-emerald-bright: #5ce6a5;
+  --accent-terracotta: #df7752;
+  --accent-teal: #49a6a9;
+  --accent-copper: #d18a52;
+
+  --knob-body-1: #2a4238;
+  --knob-body-2: #172620;
+  --knob-ring: #3d5c4e;
+  --knob-track: #243930;
+  --key-white-1: #e8e0cf;
+  --key-white-2: #d3c6ae;
+  --key-white-active: #e7b54a;
+  --key-black-1: #1a2d25;
+  --key-black-2: #0c1712;
+  --key-black-active: #df7752;
+  --shadow-module: 0 4px 16px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-knob: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  --shadow-glass: inset 0 2px 16px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-chassis);
+  background-image: var(--bg-chassis-grad);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Subtle ceramic paper grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(30, 45, 35, 0.7) 0.6px, transparent 0.6px);
+  background-size: 5px 5px;
+  z-index: 0;
+}
+
+.synth-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- Top Brass & Ceramic Header Bar ---------- */
+.synth-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  background: var(--bg-module);
+  border: 1px solid var(--border-etched);
+  border-top: 2px solid var(--border-brass);
+  border-radius: 14px;
+  box-shadow: var(--shadow-module);
+}
+
+.brand-plate {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-emblem {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  line-height: 1.05;
+}
+
+.brand-title .phi {
+  color: var(--accent-gold);
+  font-style: italic;
+}
+
+.brand-sub {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Preset Selector Bar */
+.preset-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-module-inset);
+  border: 1px solid var(--border-etched);
+  border-radius: 10px;
+  padding: 3px 6px;
+}
+
+.preset-select {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: 'Palatino Linotype', Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 4px 6px;
+  outline: none;
+  cursor: pointer;
+  min-width: 185px;
+}
+
+.preset-select option {
+  background: var(--bg-module);
+  color: var(--text-primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-etched);
+  background: var(--bg-module-inset);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: var(--border-brass);
+  background: var(--bg-module);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-icon {
+  padding: 5px 8px;
+  min-width: 28px;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #358c65 0%, #266a4b 100%);
+  border-color: #1f593e;
+  color: #f6f4ec;
+  box-shadow: 0 2px 6px rgba(38, 106, 75, 0.25);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #3c9c71 0%, #2b7955 100%);
+  border-color: #1f593e;
+}
+
+.btn-amber {
+  background: linear-gradient(180deg, #dba33a 0%, #bd8421 100%);
+  border-color: #9e6c16;
+  color: #18231d;
+  box-shadow: 0 2px 6px rgba(189, 132, 33, 0.28);
+}
+
+.btn-amber:hover {
+  background: linear-gradient(180deg, #e5b049 0%, #c98f28 100%);
+}
+
+.btn-active {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+  color: #f6f5ee;
+  box-shadow: 0 0 0 2px rgba(43, 122, 87, 0.22);
+}
+
+.btn-freeze-active {
+  background: linear-gradient(180deg, #e6b348 0%, #c88d24 100%);
+  border-color: #a46e14;
+  color: #13211b;
+  box-shadow: 0 0 12px rgba(230, 179, 72, 0.45);
+}
+
+.btn-danger {
+  color: var(--accent-terracotta);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-module-inset);
+  border: 1px solid var(--border-etched);
+  font-size: 11px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.status-dot.live {
+  background: var(--accent-emerald-bright);
+  box-shadow: 0 0 8px var(--accent-emerald-bright);
+}
+
+/* Audio activation banner (auto-hides once AudioContext is running) */
+.audio-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(43, 122, 87, 0.14), rgba(198, 145, 44, 0.16));
+  border: 1px solid var(--border-brass);
+}
+
+.audio-banner.hidden {
+  display: none;
+}
+
+.preset-story {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preset-category {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(198, 145, 44, 0.16);
+  color: var(--accent-gold);
+  border: 1px solid rgba(198, 145, 44, 0.35);
+  margin-right: 8px;
+}
+
+/* ---------- Hero Deck: Visualizer Glass + Crossover Coupling Matrix ---------- */
+.hero-deck {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+}
+
+.panel-card {
+  background: var(--bg-module);
+  border: 1px solid var(--border-etched);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-module);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border-etched);
+}
+
+.panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.module-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: 'Palatino Linotype', Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.panel-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Recessed Botanical Glass Display */
+.glass-display {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 35%, #132d24 0%, var(--bg-glass) 60%, var(--bg-glass-deep) 100%);
+  border: 1.5px solid #2b4a3d;
+  border-radius: 10px;
+  box-shadow: var(--shadow-glass);
+  overflow: hidden;
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass-display canvas {
+  width: 100%;
+  height: 205px;
+  display: block;
+}
+
+.glass-overlay-hud {
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 10.5px;
+  color: rgba(232, 240, 230, 0.72);
+}
+
+.seg-group {
+  display: inline-flex;
+  background: var(--bg-module-inset);
+  border: 1px solid var(--border-etched);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.active {
+  background: var(--bg-module);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* Crossover Signal Flow Conduit Diagram */
+.crossover-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.crossover-svg-box {
+  background: radial-gradient(ellipse at 50% 50%, #122b22 0%, var(--bg-glass-deep) 100%);
+  border: 1.5px solid #2b4a3d;
+  border-radius: 10px;
+  box-shadow: var(--shadow-glass);
+  padding: 4px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crossover-svg-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.crossover-knobs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* ---------- 4-Engine Synthesis Workbench Grid ---------- */
+.engines-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.module-analog { border-top: 3px solid var(--accent-terracotta); }
+.module-chip   { border-top: 3px solid var(--accent-gold); }
+.module-phys   { border-top: 3px solid var(--accent-emerald); }
+.module-gran   { border-top: 3px solid var(--accent-teal); }
+
+.module-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mini-select {
+  background: var(--bg-module-inset);
+  border: 1px solid var(--border-etched);
+  border-radius: 7px;
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+  outline: none;
+}
+
+.mini-select:hover, .mini-select:focus {
+  border-color: var(--border-brass);
+}
+
+.knob-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+  gap: 8px 6px;
+  align-items: start;
+}
+
+.knob-row-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.knob-row-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ---------- Tactile Custom Brass/Ceramic Rotary Knob ---------- */
+.knob-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: ns-resize;
+  touch-action: none;
+  padding: 2px 1px;
+  border-radius: 8px;
+  transition: background 0.12s ease;
+}
+
+.knob-wrap:hover {
+  background: rgba(198, 145, 44, 0.08);
+}
+
+.knob-wrap.dragging {
+  background: rgba(198, 145, 44, 0.14);
+}
+
+.knob-svg {
+  width: 48px;
+  height: 48px;
+  display: block;
+  overflow: visible;
+}
+
+.knob-wrap.compact .knob-svg {
+  width: 42px;
+  height: 42px;
+}
+
+.knob-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.knob-val {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- Modulation & Envelope Strip ---------- */
+.mod-strip {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.85fr;
+  gap: 12px;
+}
+
+.sub-block {
+  background: var(--bg-module-inset);
+  border: 1px solid var(--border-etched);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sub-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+/* ---------- Performance Deck & 2-Octave Keyboard ---------- */
+.keyboard-deck {
+  background: var(--bg-module);
+  border: 1px solid var(--border-etched);
+  border-bottom: 2px solid var(--border-brass);
+  border-radius: 14px;
+  padding: 10px 14px 14px;
+  box-shadow: var(--shadow-module);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.perf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.perf-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.bpm-slider {
+  width: 78px;
+  accent-color: var(--accent-gold);
+  cursor: pointer;
+}
+
+.piano-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.piano-keys {
+  position: relative;
+  height: 114px;
+  min-width: 620px;
+  width: 100%;
+  display: flex;
+  background: var(--bg-glass-deep);
+  border: 2px solid var(--border-brass);
+  border-radius: 9px;
+  padding: 3px 3px 4px;
+  gap: 2px;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.key-white {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(180deg, var(--key-white-1) 0%, var(--key-white-2) 100%);
+  border: 1px solid #bfb195;
+  border-radius: 0 0 6px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 6px;
+  transition: background 0.06s ease, transform 0.05s ease;
+  z-index: 1;
+}
+
+.key-white:hover {
+  background: linear-gradient(180deg, #fffdf8 0%, #f5ebd8 100%);
+}
+
+.key-white.active {
+  background: linear-gradient(180deg, #f8df9b 0%, var(--key-white-active) 100%);
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 5px rgba(130, 88, 12, 0.3);
+}
+
+.key-black {
+  position: absolute;
+  top: 3px;
+  height: 62%;
+  background: linear-gradient(180deg, var(--key-black-1) 0%, var(--key-black-2) 100%);
+  border: 1px solid #09130f;
+  border-bottom: 3px solid #355446;
+  border-radius: 0 0 5px 5px;
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 5px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.38);
+  transition: background 0.06s ease, transform 0.05s ease;
+}
+
+.key-black.active {
+  background: linear-gradient(180deg, #e5835f 0%, var(--key-black-active) 100%);
+  border-bottom-color: #8c391d;
+  transform: translateY(2px);
+}
+
+.key-hint {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.key-black .key-hint {
+  color: rgba(235, 228, 210, 0.65);
+}
+
+.key-note-name {
+  font-size: 9px;
+  color: var(--accent-gold);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* ---------- Alesis VI49 Hardware Integration Deck ---------- */
+.vi49-deck {
+  background: var(--bg-module);
+  border: 1px solid var(--border-etched);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-module);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vi49-deck.collapsed .vi49-body {
+  display: none;
+}
+
+.vi49-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vi49-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-etched);
+}
+
+.vi49-pad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vi49-pad {
+  position: relative;
+  height: 46px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-etched);
+  background: linear-gradient(180deg, var(--bg-module-inset) 0%, var(--bg-module) 100%);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px;
+  transition: transform 0.06s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.vi49-pad:hover {
+  border-color: var(--border-brass);
+}
+
+.vi49-pad.macro {
+  border-color: rgba(198, 145, 44, 0.45);
+}
+
+.vi49-pad.active {
+  background: linear-gradient(180deg, #efb948 0%, #c88d24 100%);
+  border-color: #9b6710;
+  color: #13211b;
+  transform: translateY(1px);
+  box-shadow: 0 0 12px rgba(239, 185, 72, 0.55);
+}
+
+.vi49-pad-num {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 9px;
+  opacity: 0.65;
+}
+
+.vi49-pad-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.vi49-right {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.vi49-knob-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vi49-kcell {
+  background: var(--bg-module-inset);
+  border: 1px solid var(--border-etched);
+  border-radius: 8px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vi49-kcell.hit {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 1px rgba(198, 145, 44, 0.35);
+}
+
+.vi49-kcell-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.vi49-kcell-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vi49-kbar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--knob-track);
+  overflow: hidden;
+}
+
+.vi49-kbar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-emerald), var(--accent-gold));
+  width: 50%;
+  transition: width 0.05s linear;
+}
+
+.vi49-expr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.vi49-expr-meters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 10.5px;
+}
+
+.knob-wrap.midi-learn-target {
+  outline: 2px dashed var(--accent-gold-bright);
+  background: rgba(239, 185, 72, 0.14);
+}
+
+.knob-wrap.midi-learn-armed {
+  outline: 2px solid var(--accent-emerald-bright);
+  background: rgba(78, 224, 155, 0.18);
+}
+
+/* ---------- Responsive Adaptation ---------- */
+@media (max-width: 1080px) {
+  .hero-deck {
+    grid-template-columns: 1fr;
+  }
+  .engines-grid {
+    grid-template-columns: 1fr;
+  }
+  .mod-strip {
+    grid-template-columns: 1fr;
+  }
+  .vi49-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .synth-shell {
+    padding: 8px;
+  }
+  .crossover-knobs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vi49-knob-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .knob-row-5, .knob-row-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .preset-select {
+    min-width: 140px;
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "verdant-phi1-desktop",
+  "version": "1.0.0",
+  "description": "VERDANT Phi-1 — Standalone macOS Solarpunk Hybrid Synthesizer with automatic Alesis VI49 MIDI support",
+  "main": "main.cjs",
+  "author": "VERDANT",
+  "license": "MIT",
+  "scripts": {
+    "start": "npm run --prefix .. build && node -e \"const fs=require('fs');fs.mkdirSync('app',{recursive:true});fs.copyFileSync('../dist/index.html','app/index.html');\" && electron .",
+    "dist:mac": "electron-builder --mac dmg zip --arm64 --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.verdant.phi1",
+    "productName": "VERDANT Phi-1",
+    "copyright": "Copyright © 2026 VERDANT",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "app/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "build/icon.icns",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "VERDANT-Phi-1-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "VERDANT Phi-1",
+      "artifactName": "VERDANT-Phi-1-${version}-${arch}.dmg",
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "zip": {
+      "artifactName": "VERDANT-Phi-1-${version}-${arch}.zip"
+    }
+  }
+}

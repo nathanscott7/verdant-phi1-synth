@@ -1,0 +1,87 @@
+name: Build macOS Standalone App
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'electron/**'
+      - '.github/workflows/build-mac.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run DSP & Alesis VI49 MIDI test suite
+        run: npm test
+
+      - name: Build single-file synth bundle
+        run: |
+          npm run build
+          mkdir -p electron/app
+          cp dist/index.html electron/app/index.html
+
+      - name: Generate native macOS icon.icns
+        run: |
+          chmod +x electron/scripts/make-icns.sh
+          ./electron/scripts/make-icns.sh
+
+      - name: Install Electron packager dependencies
+        working-directory: electron
+        run: npm install --no-audit --no-fund
+
+      - name: Build macOS DMG & ZIP (Apple Silicon arm64 + Intel x64)
+        working-directory: electron
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run dist:mac
+
+      - name: List built macOS installers
+        run: ls -lh electron/dist/VERDANT-Phi-1-*.dmg electron/dist/VERDANT-Phi-1-*.zip
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: VERDANT-Phi-1-macOS
+          path: |
+            electron/dist/VERDANT-Phi-1-*.dmg
+            electron/dist/VERDANT-Phi-1-*.zip
+          if-no-files-found: error
+
+      - name: Publish macOS standalone downloads to GitHub Release v1.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: VERDANT Φ-1 v1.0.0 (macOS Standalone)
+          body: |
+            Standalone native macOS builds of **VERDANT Φ-1** with real-time 48 kHz `AudioWorklet` DSP and **automatic, zero-prompt Alesis VI49 Web MIDI support** (49 keys, pitch/mod wheels, aftertouch, 12 knobs CC 20–31 Bank A/B, 16 velocity pads Notes 36–51, switches & transport).
+
+            ### Which file should I download?
+            - **Apple Silicon Mac (M1 / M2 / M3 / M4):** `VERDANT-Phi-1-1.0.0-arm64.dmg` (or `.zip`)
+            - **Intel Mac:** `VERDANT-Phi-1-1.0.0-x64.dmg` (or `.zip`)
+
+            ### First Launch Note (Unsigned Build)
+            Because these builds are unsigned (no Apple Developer certificate), macOS Gatekeeper may ask for confirmation the first time you open the app:
+            1. Drag **VERDANT Phi-1.app** into **Applications**.
+            2. Right-click (or Control-click) **VERDANT Phi-1.app** → **Open** → **Open**, *or* run in Terminal:
+               ```bash
+               xattr -cr "/Applications/VERDANT Phi-1.app"
+               ```
+          files: |
+            electron/dist/VERDANT-Phi-1-*.dmg
+            electron/dist/VERDANT-Phi-1-*.zip
+          draft: false
+          prerelease: false

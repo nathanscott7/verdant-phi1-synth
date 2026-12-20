@@ -25,10 +25,23 @@ Open the GitHub Pages URL in **Chrome, Edge, Brave, or Opera**, allow MIDI acces
 | **Switches & Transport** | `CC 48`–`59`, `CC 80`–`83`, `CC 114`–`119` & MMC | Direct Presets 1–12, Bank/Mode toggles, Play/Stop Seed Phrase, Prev/Next Preset, Freeze, Cross-Pollinate |
 | **MIDI Learn** | Any CC | Click **MIDI Learn** → click any synth knob → turn any physical VI49 knob |
 
+## Standalone macOS App
+
+Download the native macOS installers from **[GitHub Releases](https://github.com/nathanscott7/verdant-phi1-synth/releases/latest)**:
+- **Apple Silicon (M1–M4):** `VERDANT-Phi-1-1.0.0-arm64.dmg` (or `.zip`)
+- **Intel Mac:** `VERDANT-Phi-1-1.0.0-x64.dmg` (or `.zip`)
+
+The macOS app bundles Chromium + Electron with an internal loopback secure origin, automatically granting **Web MIDI & SysEx permissions** (no browser prompts for your Alesis VI49), keeping audio/sequencer running when unfocused, and adding native macOS menu shortcuts (`⌘P` Power On, `⌘Enter` Seed Phrase, `⌘[`/`⌘]` Presets, `⌘⇧K` Cross-Pollinate, `⌘⇧F` Freeze, `⌘.` Panic, `⌘M` VI49 Deck, `⌘B` Bank A/B, `⌘L` MIDI Learn).
+
+> **First launch (unsigned build):** Drag **VERDANT Phi-1.app** to **Applications**, then right-click → **Open** → **Open** (or run `xattr -cr "/Applications/VERDANT Phi-1.app"` in Terminal).
+
 ## Local Development & Tests
 
 ```bash
 npm test   # Run automated DSP & Alesis VI49 MIDI verification tests
 npm run build
 npm run dev
+
+# Run the Electron desktop app locally
+cd electron && npm install && npm start
 ```

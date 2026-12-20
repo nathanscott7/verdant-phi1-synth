@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 *.log
+electron/node_modules/
+electron/dist/
+electron/build/
+electron/app/

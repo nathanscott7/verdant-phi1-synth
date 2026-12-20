@@ -147,6 +147,29 @@ body::before {
   box-shadow: var(--shadow-module);
 }
 
+/* macOS Standalone Electron App titlebar clearance & drag region */
+.is-mac-app .synth-shell {
+  padding-top: 38px;
+}
+
+.is-mac-app body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  -webkit-app-region: drag;
+  z-index: 9999;
+}
+
+.is-mac-app button,
+.is-mac-app select,
+.is-mac-app input,
+.is-mac-app .knob-wrap {
+  -webkit-app-region: no-drag;
+}
+
 .brand-plate {
   display: flex;
   align-items: center;

@@ -58,9 +58,6 @@
         "width": 540,
         "height": 380
       }
-    },
-    "zip": {
-      "artifactName": "VERDANT-Phi-1-${version}-${arch}.zip"
     }
   }
 }

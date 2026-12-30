@@ -45,12 +45,13 @@ jobs:
 
       - name: Build macOS DMG & ZIP (Apple Silicon arm64 + Intel x64)
         working-directory: electron
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npm run dist:mac
 
-      - name: List built macOS installers
-        run: ls -lh electron/dist/VERDANT-Phi-1-*.dmg electron/dist/VERDANT-Phi-1-*.zip
+      - name: Verify ad-hoc code signatures & list installers
+        run: |
+          codesign --verify --deep --strict --verbose=2 "electron/dist/mac-arm64/VERDANT Phi-1.app"
+          codesign --verify --deep --strict --verbose=2 "electron/dist/mac/VERDANT Phi-1.app"
+          ls -lh electron/dist/VERDANT-Phi-1-*.dmg electron/dist/VERDANT-Phi-1-*.zip
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
@@ -61,25 +62,26 @@ jobs:
             electron/dist/VERDANT-Phi-1-*.zip
           if-no-files-found: error
 
-      - name: Publish macOS standalone downloads to GitHub Release v1.0.0
+      - name: Publish macOS standalone downloads to GitHub Release v1.0.1
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: VERDANT Φ-1 v1.0.0 (macOS Standalone)
+          tag_name: v1.0.1
+          name: VERDANT Φ-1 v1.0.1 (macOS Standalone · Ad-Hoc Signed)
           body: |
-            Standalone native macOS builds of **VERDANT Φ-1** with real-time 48 kHz `AudioWorklet` DSP and **automatic, zero-prompt Alesis VI49 Web MIDI support** (49 keys, pitch/mod wheels, aftertouch, 12 knobs CC 20–31 Bank A/B, 16 velocity pads Notes 36–51, switches & transport).
+            Standalone native macOS builds of **VERDANT Φ-1** with real-time 48 kHz `AudioWorklet` DSP, **automatic zero-prompt Alesis VI49 Web MIDI support**, and **valid ad-hoc Mach-O code signatures (`identity: "-"`)** verified with `codesign --verify --deep --strict`.
 
             ### Which file should I download?
-            - **Apple Silicon Mac (M1 / M2 / M3 / M4):** `VERDANT-Phi-1-1.0.0-arm64.dmg` (or `.zip`)
-            - **Intel Mac:** `VERDANT-Phi-1-1.0.0-x64.dmg` (or `.zip`)
+            - **Apple Silicon Mac (M1 / M2 / M3 / M4):** `VERDANT-Phi-1-1.0.1-arm64.dmg` (or `.zip`)
+            - **Intel Mac:** `VERDANT-Phi-1-1.0.1-x64.dmg` (or `.zip`)
 
-            ### First Launch Note (Unsigned Build)
-            Because these builds are unsigned (no Apple Developer certificate), macOS Gatekeeper may ask for confirmation the first time you open the app:
+            ### First Launch (Not Notarized by Apple)
+            Because these builds are ad-hoc signed without a paid Apple Developer ID certificate, macOS adds a download quarantine flag that can display *"is damaged and can't be opened"* until cleared once:
             1. Drag **VERDANT Phi-1.app** into **Applications**.
-            2. Right-click (or Control-click) **VERDANT Phi-1.app** → **Open** → **Open**, *or* run in Terminal:
+            2. Run this once in **Terminal**:
                ```bash
                xattr -cr "/Applications/VERDANT Phi-1.app"
                ```
+            3. Open **VERDANT Phi-1** normally from Applications.
           files: |
             electron/dist/VERDANT-Phi-1-*.dmg
             electron/dist/VERDANT-Phi-1-*.zip

@@ -1,6 +1,6 @@
 {
   "name": "verdant-phi1-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "VERDANT Phi-1 — Standalone macOS Solarpunk Hybrid Synthesizer with automatic Alesis VI49 MIDI support",
   "main": "main.cjs",
   "author": "VERDANT",
@@ -29,7 +29,7 @@
     "mac": {
       "category": "public.app-category.music",
       "icon": "build/icon.icns",
-      "identity": null,
+      "identity": "-",
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
       "darkModeSupport": true,
